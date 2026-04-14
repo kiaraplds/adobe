@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Provider,
   defaultTheme,
+  darkTheme,
   View,
   Flex,
   Heading,
   Text,
-  Switch,
   Button,
   TableView,
   TableHeader,
@@ -28,6 +28,19 @@ type RowItem = {
   pod: string
   status: string
   updated: string
+}
+
+const THEME_PREFERENCE_KEY = 'dashboard-theme-preference'
+
+type ThemeMode = 'light' | 'dark'
+
+const getInitialThemeMode = (): ThemeMode => {
+  try {
+    const storedPreference = window.localStorage.getItem(THEME_PREFERENCE_KEY)
+    return storedPreference === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
 }
 
 const SAMPLE_ROWS: RowItem[] = [
@@ -66,12 +79,21 @@ const SAMPLE_ROWS: RowItem[] = [
 ]
 
 function App() {
-  const [colorScheme, setColorScheme] = useState<'light' | 'dark'>('light')
+  const [themeMode, setThemeMode] = useState<ThemeMode>(getInitialThemeMode)
   const [search, setSearch] = useState('')
   const [syncPending, setSyncPending] = useState(false)
   const [reportDate, setReportDate] = useState<DateValue | null>(
     parseDate('2026-04-11'),
   )
+  const isDarkMode = themeMode === 'dark'
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_PREFERENCE_KEY, themeMode)
+    } catch {
+      // Ignore localStorage errors and keep an in-memory preference.
+    }
+  }, [themeMode])
 
   const filteredRows = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -86,7 +108,7 @@ function App() {
   }, [search])
 
   return (
-    <Provider theme={defaultTheme} colorScheme={colorScheme} height="100%">
+    <Provider theme={isDarkMode ? darkTheme : defaultTheme} height="100%">
       <View
         minHeight="100vh"
         backgroundColor="gray-100"
@@ -115,12 +137,16 @@ function App() {
                 value={search}
                 onChange={setSearch}
               />
-              <Switch
-                isSelected={colorScheme === 'dark'}
-                onChange={(next) => setColorScheme(next ? 'dark' : 'light')}
+              <Button
+                variant="secondary"
+                onPress={() =>
+                  setThemeMode((currentMode) =>
+                    currentMode === 'dark' ? 'light' : 'dark',
+                  )
+                }
               >
-                Dark mode
-              </Switch>
+                {isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              </Button>
             </Flex>
           </Flex>
         </View>
