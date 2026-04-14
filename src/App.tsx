@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   Provider,
   defaultTheme,
-  darkTheme,
   View,
   Flex,
   Heading,
@@ -108,7 +107,7 @@ function App() {
   }, [search])
 
   return (
-    <Provider theme={isDarkMode ? darkTheme : defaultTheme} height="100%">
+    <Provider theme={defaultTheme} colorScheme={themeMode} height="100%">
       <View
         minHeight="100vh"
         backgroundColor="gray-100"
