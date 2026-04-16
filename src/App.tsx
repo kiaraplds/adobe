@@ -136,16 +136,21 @@ function App() {
                 value={search}
                 onChange={setSearch}
               />
-              <Button
-                variant="secondary"
-                onPress={() =>
+              <button
+                type="button"
+                className={`theme-switch${isDarkMode ? ' is-dark' : ''}`}
+                role="switch"
+                aria-checked={isDarkMode}
+                aria-label={isDarkMode ? 'Enable light mode' : 'Enable dark mode'}
+                title={isDarkMode ? 'Enable light mode' : 'Enable dark mode'}
+                onClick={() =>
                   setThemeMode((currentMode) =>
                     currentMode === 'dark' ? 'light' : 'dark',
                   )
                 }
               >
-                {isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              </Button>
+                <span className="theme-switch-thumb" aria-hidden="true" />
+              </button>
             </Flex>
           </Flex>
         </View>
