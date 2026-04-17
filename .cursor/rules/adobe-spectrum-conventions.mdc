@@ -1,0 +1,41 @@
+---
+description: TypeScript strictness, Spectrum tokens, JSDoc, ARIA, and tests for components
+alwaysApply: true
+---
+
+# Adobe Spectrum conventions
+
+## TypeScript strict mode
+
+- Enable and honor **full strictness**: `strict`, `noImplicitAny`, `strictNullChecks`, and related compiler options the repo already uses.
+
+- Do not loosen types with `any` or `@ts-ignore` except with a **short comment** explaining why and a follow-up issue if needed.
+- Prefer explicit types on **public** component props and hook return shapes.
+
+## Spectrum design tokens only
+
+- Use **Spectrum variables / design tokens** (CSS custom properties from Spectrum themes, React Spectrum `View`/`Flex` token props, etc.) for color, spacing, typography, and elevation.
+- **Avoid** hard-coded hex/rgb, arbitrary pixel spacing, or one-off values unless bridging third-party code—and document exceptions.
+- When styling, align with [Spectrum](https://spectrum.adobe.com/) guidance and existing patterns in this repo.
+
+## JSDoc on all exports
+
+- Every **exported** symbol (components, hooks, utilities, types intended for consumers) needs a **JSDoc** block with a clear summary; add `@param`, `@returns`, and `@example` where they reduce ambiguity.
+- Public props interfaces should be described at the component **or** on individual properties when helpful.
+
+```ts
+/** Brief description of what this export does for consumers. */
+export function ExampleComponent(props: ExampleComponentProps) { ... }
+```
+
+## WAI-ARIA accessibility required
+
+- Follow **WAI-ARIA** roles, states, and properties appropriate to each control; prefer **React Aria** / **React Spectrum** primitives so behavior stays consistent.
+- Every interactive control needs an **accessible name** (`aria-label`, `aria-labelledby`, or visible text); associate descriptions/errors with `aria-describedby` when relevant.
+- Support **keyboard** operation, focus management, and screen reader announcements per component patterns in this codebase—not visuals alone.
+
+## Tests for every new component
+
+- **New components** (or meaningful new surface area) ship with **tests** before merge: at minimum behavior/a11y-focused unit tests, following patterns in this repo (e.g. React Testing Library, existing test utilities).
+- Cover default and critical variants, user events, and accessibility contracts (roles, labels) where applicable.
+- If a change is **refactor-only** with no behavior change, update or keep existing tests green; add tests when fixing bugs to prevent regressions.

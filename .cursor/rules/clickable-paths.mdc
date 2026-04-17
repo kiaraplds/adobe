@@ -1,0 +1,30 @@
+---
+description: When discussing paths or directories, always use Cursor code-reference blocks so files are clickable
+alwaysApply: true
+---
+
+# Clickable paths and locations
+
+Whenever the user asks about a **directory**, **file**, **location**, or "where" something lives—or whenever you reference a file in your answer:
+
+1. **Always** use a **Cursor code reference block** to cite the file. This is the only format that creates a real clickable link in the Cursor chat panel.
+
+   Syntax:
+   ````
+   ```startLine:endLine:path/to/file.ext
+   // relevant lines or a short excerpt
+   ```
+   ````
+
+   Example — citing line 77 of Button.tsx:
+   ```77:77:react-spectrum/packages/@adobe/react-spectrum/src/button/Button.tsx
+   export const Button = React.forwardRef(function Button ...
+   ```
+
+3. **Paths must be relative to the workspace root** (`Adobe/`), NOT to a sub-folder like `react-spectrum/`. Always prefix paths in that repo with `react-spectrum/`.
+
+2. **Do NOT** use `file://` URLs — they do not work in Cursor's chat panel.
+3. For **directories** (no single file to cite), show the path in backticks and, if helpful, cite a representative file inside it using the code reference format.
+4. For **web / docs URLs**, use normal markdown links with `https://`.
+
+**Goal:** The user can click the reference block header to open the file in the editor without manual browsing.
